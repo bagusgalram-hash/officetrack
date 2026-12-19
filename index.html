@@ -118,24 +118,24 @@
         <div class="grid grid-cols-2 gap-3">
           <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Unit/Rekap</span>
-              <span class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Aset</span>
+              <span class="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
               </span>
             </div>
-            <p id="statTotalRecords" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Aset & log tercatat</p>
+            <p id="statTotalAssets" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Master inventory</p>
           </div>
 
           <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Kondisi Normal</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Aset Aktif</span>
               <span class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
               </span>
             </div>
             <p id="statNormal" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Siap operasional</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Normal / operasional</p>
           </div>
 
           <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
@@ -158,6 +158,19 @@
             </div>
             <p id="statCritical" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Perlu perbaikan segera</p>
+          </div>
+
+          <div class="col-span-2 bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Log Rekap / Maintenance</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500">Riwayat pengecekan & perbaikan</p>
+              </div>
+            </div>
+            <p id="statTotalRecords" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
           </div>
         </div>
 
@@ -188,6 +201,62 @@
         </div>
       </section>
 
+      <!-- ================= TAB INVENTORY (BARU) ================= -->
+      <section id="tab-inventory" class="hidden space-y-3.5 fade-in">
+        <!-- Header & Tombol Tambah Aset -->
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Inventory Hardware</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Master daftar aset perangkat kantor</p>
+          </div>
+          <button onclick="openInventoryModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-600 to-blue-600 text-white text-xs font-bold shadow-sm hover:opacity-95 active:scale-[0.98] transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Tambah Aset
+          </button>
+        </div>
+
+        <!-- Search & Filter Inventory -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2.5">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+            <input id="invSearchInput" type="text" oninput="renderInventory()" placeholder="Cari nama, kode aset, S/N, lokasi, PIC..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="invFilterCategory" onchange="renderInventory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="Semua">Semua Kategori</option>
+              <option value="PC / Komputer Desktop">PC / Desktop</option>
+              <option value="Laptop / Notebook">Laptop</option>
+              <option value="Printer & Scanner">Printer & Scanner</option>
+              <option value="Jaringan (Router/Switch/AP)">Jaringan</option>
+              <option value="UPS & Stabilizer">UPS & Stabilizer</option>
+              <option value="Monitor / Proyektor">Monitor / Proyektor</option>
+              <option value="Server / NAS">Server / NAS</option>
+              <option value="AC & Utilitas Ruang Server">AC & Ruang Server</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <select id="invFilterStatus" onchange="renderInventory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="Semua">Semua Status</option>
+              <option value="Aktif/Normal">Aktif / Normal</option>
+              <option value="Perlu Perhatian">Perlu Perhatian</option>
+              <option value="Rusak/Kritis">Rusak / Kritis</option>
+              <option value="Dipinjam">Dipinjam</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+          <button onclick="exportInventoryCSV()" class="w-full py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-100 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+            Ekspor CSV Inventory
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <p id="inventoryCount" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Menampilkan 0 aset</p>
+        </div>
+
+        <!-- Daftar Aset Inventory -->
+        <div id="inventoryList" class="space-y-3"></div>
+      </section>
+
       <!-- ================= TAB 2: FORM INPUT ================= -->
       <section id="tab-input" class="hidden space-y-4 fade-in">
         <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
@@ -203,6 +272,14 @@
 
           <form id="utilityForm" class="space-y-3.5" onsubmit="handleFormSubmit(event)">
             <input type="hidden" id="editId" value="" />
+
+            <!-- Pilihan Cepat dari Inventory -->
+            <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-900/20 border border-teal-200/70 dark:border-teal-800/60">
+              <label for="inputFromInventory" class="block text-[11px] font-bold text-teal-800 dark:text-teal-300 mb-1">Pilih Cepat dari Inventory (Auto-Fill)</label>
+              <select id="inputFromInventory" onchange="fillFromInventory(this.value)" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="">-- Pilih aset dari daftar Inventory --</option>
+              </select>
+            </div>
 
             <!-- Tanggal/Waktu & Kode Aset -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -258,11 +335,13 @@
               <div>
                 <label for="inputActivity" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Jenis Kegiatan</label>
                 <select id="inputActivity" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                  <option value="Pengecekan Rutin">Pengecekan Rutin</option>
-                  <option value="Maintenance">Maintenance</option>
-                  <option value="Ganti Komponen/Tinta">Ganti Komponen / Tinta</option>
+                  <option value="Cek Rutin">Cek Rutin</option>
                   <option value="Perbaikan">Perbaikan</option>
-                  <option value="Pemakaian Utilitas">Pemakaian Utilitas</option>
+                  <option value="Penggantian Part">Penggantian Part</option>
+                  <option value="Pembersihan">Pembersihan</option>
+                  <option value="Instalasi">Instalasi</option>
+                  <option value="Kalibrasi">Kalibrasi</option>
+                  <option value="Lainnya">Lainnya</option>
                 </select>
               </div>
               <div>
@@ -450,23 +529,27 @@
     </main>
 
     <!-- Bottom Navigation Bar (Android Style) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 pt-1.5 safe-bottom">
-      <div class="grid grid-cols-4 gap-1">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 pt-1.5 safe-bottom">
+      <div class="grid grid-cols-5 gap-0.5">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-teal-600 dark:text-teal-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          <span class="text-[11px] font-semibold mt-0.5">Ringkasan</span>
+          <span class="text-[10px] font-semibold mt-0.5">Ringkasan</span>
+        </button>
+        <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span class="text-[10px] font-semibold mt-0.5">Inventory</span>
         </button>
         <button onclick="switchTab('input')" data-tab="input" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          <span class="text-[11px] font-semibold mt-0.5">Input</span>
+          <span class="text-[10px] font-semibold mt-0.5">Input</span>
         </button>
         <button onclick="switchTab('history')" data-tab="history" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-          <span class="text-[11px] font-semibold mt-0.5">Riwayat</span>
+          <span class="text-[10px] font-semibold mt-0.5">Riwayat</span>
         </button>
         <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span class="text-[11px] font-semibold mt-0.5">Pengaturan</span>
+          <span class="text-[10px] font-semibold mt-0.5">Pengaturan</span>
         </button>
       </div>
     </nav>
@@ -475,6 +558,88 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]">
     <span id="toastText">Berhasil</span>
+  </div>
+
+  <!-- Modal Tambah / Edit Aset Inventory -->
+  <div id="inventoryModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl modal-enter space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 id="invModalTitle" class="text-base font-bold text-slate-900 dark:text-white">Tambah Aset Inventory</h3>
+        <button type="button" onclick="closeModal('inventoryModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500">✕</button>
+      </div>
+      <form id="inventoryForm" onsubmit="handleInventorySubmit(event)" class="space-y-3">
+        <input type="hidden" id="invEditId" value="" />
+        <div>
+          <label for="invAssetCode" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kode Aset</label>
+          <div class="flex gap-1.5">
+            <input id="invAssetCode" type="text" required placeholder="Contoh: HW-KTR-007" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button type="button" onclick="generateInvAssetCode()" class="px-3 rounded-xl bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-bold shrink-0">Auto</button>
+          </div>
+        </div>
+        <div>
+          <label for="invName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Perangkat</label>
+          <input id="invName" type="text" required placeholder="Contoh: Laptop Staff Marketing" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="invCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategori</label>
+            <select id="invCategory" required class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="PC / Komputer Desktop">PC / Desktop</option>
+              <option value="Laptop / Notebook">Laptop</option>
+              <option value="Printer & Scanner">Printer & Scanner</option>
+              <option value="Jaringan (Router/Switch/AP)">Jaringan</option>
+              <option value="UPS & Stabilizer">UPS & Stabilizer</option>
+              <option value="Monitor / Proyektor">Monitor / Proyektor</option>
+              <option value="Server / NAS">Server / NAS</option>
+              <option value="AC & Utilitas Ruang Server">AC Ruang Server</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label for="invBrand" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Merk / Model</label>
+            <input id="invBrand" type="text" placeholder="Dell, Epson, MikroTik" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="invSerial" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Seri (S/N)</label>
+            <input id="invSerial" type="text" placeholder="Opsional" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="invPurchaseDate" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal Beli / Masuk</label>
+            <input id="invPurchaseDate" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="invLocation" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Lokasi / Divisi</label>
+            <input id="invLocation" type="text" required placeholder="Ruang IT Lt. 2" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="invOfficer" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC / Pengguna</label>
+            <input id="invOfficer" type="text" required placeholder="Nama PIC" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div>
+          <label for="invStatus" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Status / Kondisi</label>
+          <select id="invStatus" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="Aktif/Normal">Aktif / Normal</option>
+            <option value="Perlu Perhatian">Perlu Perhatian</option>
+            <option value="Rusak/Kritis">Rusak / Kritis</option>
+            <option value="Dipinjam">Dipinjam</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+        <div>
+          <label for="invNotes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan / Spesifikasi</label>
+          <textarea id="invNotes" rows="2" placeholder="Contoh: Core i5, RAM 16GB, SSD 512GB" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeModal('inventoryModal')" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold">Batal</button>
+          <button type="submit" id="invSubmitBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-blue-600 text-white text-xs font-bold">Simpan Aset</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Modal Panduan Install Android -->
@@ -572,6 +737,7 @@ self.addEventListener('fetch', (e) => {
   <script>
     // ================= KONSTANTA & STATE =================
     const STORAGE_KEY = 'officetrack_records_v1';
+    const INVENTORY_KEY = 'officetrack_inventory_v1';
     const GH_CONFIG_KEY = 'officetrack_gh_config_v1';
     const THEME_KEY = 'officetrack_theme_v1';
 
@@ -588,8 +754,51 @@ self.addEventListener('fetch', (e) => {
     };
 
     let records = [];
+    let inventory = [];
     let trendChartInstance = null;
     let pendingConfirmAction = null;
+
+    // Data contoh master inventory hardware kantor
+    function getSampleInventory() {
+      return [
+        {
+          id: 'INV-101', assetCode: 'HW-KTR-001', name: 'PC Keuangan #1',
+          category: 'PC / Komputer Desktop', brand: 'Dell OptiPlex 3090', serial: 'DL3090-8821A',
+          location: 'Divisi Keuangan Lt. 2', officer: 'Budi Santoso', purchaseDate: '2024-03-15',
+          status: 'Aktif/Normal', notes: 'Core i5-11500, RAM 16GB, SSD 512GB.'
+        },
+        {
+          id: 'INV-102', assetCode: 'HW-KTR-002', name: 'Printer Admin Utama',
+          category: 'Printer & Scanner', brand: 'Epson EcoTank L3210', serial: 'EP3210-1190K',
+          location: 'Ruang Admin Lt. 1', officer: 'Siti Rahma', purchaseDate: '2024-06-10',
+          status: 'Aktif/Normal', notes: 'Tinta EcoTank 4 warna, koneksi USB.'
+        },
+        {
+          id: 'INV-103', assetCode: 'HW-KTR-003', name: 'Laptop Marketing',
+          category: 'Laptop / Notebook', brand: 'Lenovo ThinkPad T14', serial: 'LN-T14-7742B',
+          location: 'Ruang Marketing Lt. 2', officer: 'Andi Wijaya', purchaseDate: '2023-11-20',
+          status: 'Perlu Perhatian', notes: 'RAM 16GB, SSD 512GB. Baterai perlu dicek.'
+        },
+        {
+          id: 'INV-104', assetCode: 'HW-KTR-004', name: 'Router Core Kantor',
+          category: 'Jaringan (Router/Switch/AP)', brand: 'MikroTik RB4011', serial: 'MT-4011-5520X',
+          location: 'Rak Server Lt. 1', officer: 'Rina Kurnia', purchaseDate: '2023-08-05',
+          status: 'Aktif/Normal', notes: '10 port Gigabit, dual ISP failover.'
+        },
+        {
+          id: 'INV-105', assetCode: 'HW-KTR-005', name: 'AC Ruang Server #2',
+          category: 'AC & Utilitas Ruang Server', brand: 'Daikin Precision 2PK', serial: 'DK-AC2-9012S',
+          location: 'Ruang Server Lt. 1', officer: 'Rina Kurnia', purchaseDate: '2022-05-12',
+          status: 'Rusak/Kritis', notes: 'Kompresor bermasalah, menunggu perbaikan vendor.'
+        },
+        {
+          id: 'INV-106', assetCode: 'HW-KTR-006', name: 'UPS Rack Server',
+          category: 'UPS & Stabilizer', brand: 'APC Smart-UPS 1500VA', serial: 'APC-1500-3341P',
+          location: 'Rak Server Lt. 1', officer: 'Budi Santoso', purchaseDate: '2024-01-18',
+          status: 'Dipinjam', notes: 'Backup daya untuk router, NAS, dan switch utama.'
+        }
+      ];
+    }
 
     // Data contoh hardware kantor
     function getSampleData() {
@@ -604,25 +813,25 @@ self.addEventListener('fetch', (e) => {
         {
           id: 'OT-101', assetCode: 'HW-KTR-001', category: 'PC / Komputer Desktop',
           unitName: 'PC Dell OptiPlex 3090', location: 'Divisi Keuangan Lt. 2',
-          officer: 'Budi Santoso', activity: 'Pengecekan Rutin', metric: 'OK / Normal',
+          officer: 'Budi Santoso', activity: 'Cek Rutin', metric: 'OK / Normal',
           dateTime: dt(4, 9), status: 'Normal', notes: 'Update Windows & antivirus selesai.'
         },
         {
           id: 'OT-102', assetCode: 'HW-KTR-002', category: 'Printer & Scanner',
           unitName: 'Printer Epson L3210', location: 'Ruang Admin Lt. 1',
-          officer: 'Siti Rahma', activity: 'Ganti Komponen/Tinta', metric: '4.210 halaman / Rp 120.000',
+          officer: 'Siti Rahma', activity: 'Penggantian Part', metric: '4.210 halaman / Rp 120.000',
           dateTime: dt(3, 11), status: 'Normal', notes: 'Refill tinta hitam & nozzle check bersih.'
         },
         {
           id: 'OT-103', assetCode: 'HW-KTR-003', category: 'Laptop / Notebook',
           unitName: 'Lenovo ThinkPad T14', location: 'Ruang Marketing Lt. 2',
-          officer: 'Andi Wijaya', activity: 'Maintenance', metric: 'Baterai 62%',
+          officer: 'Andi Wijaya', activity: 'Pembersihan', metric: 'Baterai 62%',
           dateTime: dt(2, 14), status: 'Perlu Perhatian', notes: 'Baterai cepat drop, dijadwalkan penggantian.'
         },
         {
           id: 'OT-104', assetCode: 'HW-KTR-004', category: 'Jaringan (Router/Switch/AP)',
           unitName: 'MikroTik RB4011', location: 'Rak Server Lt. 1',
-          officer: 'Rina Kurnia', activity: 'Pengecekan Rutin', metric: 'Uptime 99.8%',
+          officer: 'Rina Kurnia', activity: 'Cek Rutin', metric: 'Uptime 99.8%',
           dateTime: dt(1, 10), status: 'Normal', notes: 'Suhu perangkat stabil, backup config tersimpan.'
         },
         {
@@ -634,7 +843,7 @@ self.addEventListener('fetch', (e) => {
         {
           id: 'OT-106', assetCode: 'HW-KTR-006', category: 'UPS & Stabilizer',
           unitName: 'UPS APC 1500VA', location: 'Rak Server Lt. 1',
-          officer: 'Budi Santoso', activity: 'Pemakaian Utilitas', metric: 'Baterai 92%',
+          officer: 'Budi Santoso', activity: 'Kalibrasi', metric: 'Baterai 92%',
           dateTime: dt(0, 13), status: 'Normal', notes: 'Beban 380W, backup time estimasi 25 menit.'
         }
       ];
@@ -643,6 +852,7 @@ self.addEventListener('fetch', (e) => {
     // ================= INISIALISASI =================
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      loadInventory();
       loadRecords();
       loadGitHubConfig();
       setDefaultDateTime();
@@ -664,6 +874,7 @@ self.addEventListener('fetch', (e) => {
 
     function updateNetworkStatus() {
       const badge = document.getElementById('networkBadge');
+      if (!badge) return;
       if (navigator.onLine) {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
         badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Online';
@@ -671,6 +882,20 @@ self.addEventListener('fetch', (e) => {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
         badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Offline';
       }
+    }
+
+    function loadInventory() {
+      const raw = localStorage.getItem(INVENTORY_KEY);
+      if (raw) {
+        try { inventory = JSON.parse(raw) || []; } catch { inventory = []; }
+      } else {
+        inventory = getSampleInventory();
+        saveInventory();
+      }
+    }
+
+    function saveInventory() {
+      localStorage.setItem(INVENTORY_KEY, JSON.stringify(inventory));
     }
 
     function loadRecords() {
@@ -695,7 +920,7 @@ self.addEventListener('fetch', (e) => {
 
     // ================= NAVIGASI TAB =================
     function switchTab(tabName) {
-      ['dashboard', 'input', 'history', 'settings'].forEach(t => {
+      ['dashboard', 'inventory', 'input', 'history', 'settings'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -706,6 +931,8 @@ self.addEventListener('fetch', (e) => {
         btn.classList.toggle('dark:text-slate-400', !active);
       });
       if (tabName === 'dashboard') { renderDashboard(); renderChart(); }
+      if (tabName === 'inventory') { renderInventory(); }
+      if (tabName === 'input') { populateInventorySelect(); }
       if (tabName === 'history') { renderHistory(); }
     }
 
@@ -713,14 +940,17 @@ self.addEventListener('fetch', (e) => {
     function renderAll() {
       renderDashboard();
       renderChart();
+      renderInventory();
+      populateInventorySelect();
       renderHistory();
     }
 
     function renderDashboard() {
+      document.getElementById('statTotalAssets').textContent = inventory.length;
       document.getElementById('statTotalRecords').textContent = records.length;
-      document.getElementById('statNormal').textContent = records.filter(r => r.status === 'Normal').length;
-      document.getElementById('statWarning').textContent = records.filter(r => r.status === 'Perlu Perhatian').length;
-      document.getElementById('statCritical').textContent = records.filter(r => r.status === 'Rusak/Kritis').length;
+      document.getElementById('statNormal').textContent = inventory.filter(i => i.status === 'Aktif/Normal' || i.status === 'Normal').length;
+      document.getElementById('statWarning').textContent = inventory.filter(i => i.status === 'Perlu Perhatian').length;
+      document.getElementById('statCritical').textContent = inventory.filter(i => i.status === 'Rusak/Kritis').length;
 
       const sorted = [...records].sort((a, b) => new Date(b.dateTime) - new Date(a.dateTime)).slice(0, 5);
       const container = document.getElementById('recentList');
@@ -755,16 +985,17 @@ self.addEventListener('fetch', (e) => {
       const ctx = document.getElementById('trendChart').getContext('2d');
 
       if (mode === 'status') {
-        const normal = records.filter(r => r.status === 'Normal').length;
-        const warn = records.filter(r => r.status === 'Perlu Perhatian').length;
-        const crit = records.filter(r => r.status === 'Rusak/Kritis').length;
+        const normal = inventory.filter(i => i.status === 'Aktif/Normal' || i.status === 'Normal').length;
+        const warn = inventory.filter(i => i.status === 'Perlu Perhatian').length;
+        const crit = inventory.filter(i => i.status === 'Rusak/Kritis').length;
+        const other = inventory.filter(i => i.status === 'Dipinjam' || i.status === 'Nonaktif').length;
         trendChartInstance = new Chart(ctx, {
           type: 'doughnut',
           data: {
-            labels: ['Normal', 'Perlu Perhatian', 'Rusak/Kritis'],
+            labels: ['Aktif/Normal', 'Perlu Perhatian', 'Rusak/Kritis', 'Dipinjam/Nonaktif'],
             datasets: [{
-              data: [normal, warn, crit],
-              backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
+              data: [normal, warn, crit, other],
+              backgroundColor: ['#10b981', '#f59e0b', '#f43f5e', '#64748b'],
               borderWidth: 0
             }]
           },
@@ -773,24 +1004,24 @@ self.addEventListener('fetch', (e) => {
             maintainAspectRatio: false,
             cutout: '62%',
             plugins: {
-              legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 11 } } }
+              legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { size: 10 } } }
             }
           }
         });
       } else {
         const counts = {};
-        records.forEach(r => {
+        inventory.forEach(r => {
           const shortCat = r.category.split(' (')[0].split(' / ')[0];
           counts[shortCat] = (counts[shortCat] || 0) + 1;
         });
-        const labels = Object.keys(counts).length ? Object.keys(counts) : ['Belum ada data'];
+        const labels = Object.keys(counts).length ? Object.keys(counts) : ['Belum ada aset'];
         const values = Object.values(counts).length ? Object.values(counts) : [0];
         trendChartInstance = new Chart(ctx, {
           type: 'bar',
           data: {
             labels,
             datasets: [{
-              label: 'Jumlah Rekap',
+              label: 'Jumlah Aset',
               data: values,
               backgroundColor: 'rgba(13, 148, 136, 0.85)',
               borderRadius: 8,
@@ -808,6 +1039,181 @@ self.addEventListener('fetch', (e) => {
           }
         });
       }
+    }
+
+    // ================= MANAJEMEN INVENTORY (BARU) =================
+    function renderInventory() {
+      const q = (document.getElementById('invSearchInput')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('invFilterCategory')?.value || 'Semua';
+      const st = document.getElementById('invFilterStatus')?.value || 'Semua';
+
+      const filtered = inventory.filter(item => {
+        const matchQ = !q
+          || (item.name || '').toLowerCase().includes(q)
+          || (item.assetCode || '').toLowerCase().includes(q)
+          || (item.brand || '').toLowerCase().includes(q)
+          || (item.serial || '').toLowerCase().includes(q)
+          || (item.location || '').toLowerCase().includes(q)
+          || (item.officer || '').toLowerCase().includes(q);
+        const matchCat = cat === 'Semua' || item.category === cat;
+        const matchSt = st === 'Semua' || item.status === st;
+        return matchQ && matchCat && matchSt;
+      });
+
+      const countEl = document.getElementById('inventoryCount');
+      if (countEl) countEl.textContent = `Menampilkan ${filtered.length} dari ${inventory.length} aset`;
+      const list = document.getElementById('inventoryList');
+      if (!list) return;
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center border border-slate-200/70 dark:border-slate-700/70"><p class="text-xs text-slate-400">Tidak ada aset inventory yang cocok.</p></div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => `
+        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800">${escapeHtml(item.assetCode)}</span>
+                <span class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(item.name)}</span>
+              </div>
+              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.category)}${item.brand ? ' • ' + escapeHtml(item.brand) : ''}</p>
+            </div>
+            <div class="shrink-0">${statusBadge(item.status)}</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-200">📍 ${escapeHtml(item.location)}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-200">👤 ${escapeHtml(item.officer)}</span>
+            ${item.serial ? `<span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-200">S/N: ${escapeHtml(item.serial)}</span>` : ''}
+          </div>
+          ${item.notes ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 px-2.5 py-1.5 rounded-lg">${escapeHtml(item.notes)}</p>` : ''}
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-700/60">
+            <button onclick="quickLogFromInventory('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold flex items-center gap-1 transition">
+              + Catat Rekap
+            </button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="editInventory('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 text-[11px] font-bold hover:bg-blue-100">Edit</button>
+              <button onclick="confirmDeleteInventory('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 text-[11px] font-bold hover:bg-rose-100">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openInventoryModal(id = '') {
+      document.getElementById('inventoryForm').reset();
+      document.getElementById('invEditId').value = '';
+      document.getElementById('invModalTitle').textContent = 'Tambah Aset Inventory';
+      document.getElementById('invSubmitBtn').textContent = 'Simpan Aset';
+      if (id) {
+        const item = inventory.find(x => x.id === id);
+        if (item) {
+          document.getElementById('invEditId').value = item.id;
+          document.getElementById('invAssetCode').value = item.assetCode || '';
+          document.getElementById('invName').value = item.name || '';
+          document.getElementById('invCategory').value = item.category || 'PC / Komputer Desktop';
+          document.getElementById('invBrand').value = item.brand || '';
+          document.getElementById('invSerial').value = item.serial || '';
+          document.getElementById('invPurchaseDate').value = item.purchaseDate || '';
+          document.getElementById('invLocation').value = item.location || '';
+          document.getElementById('invOfficer').value = item.officer || '';
+          document.getElementById('invStatus').value = item.status || 'Aktif/Normal';
+          document.getElementById('invNotes').value = item.notes || '';
+          document.getElementById('invModalTitle').textContent = 'Edit Aset Inventory';
+          document.getElementById('invSubmitBtn').textContent = 'Perbarui Aset';
+        }
+      }
+      openModal('inventoryModal');
+    }
+
+    function editInventory(id) {
+      openInventoryModal(id);
+    }
+
+    function generateInvAssetCode() {
+      const nextNum = String(inventory.length + 1).padStart(3, '0');
+      document.getElementById('invAssetCode').value = `HW-KTR-${nextNum}`;
+    }
+
+    function handleInventorySubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('invEditId').value;
+      const asset = {
+        id: editId || 'INV-' + Date.now().toString().slice(-6),
+        assetCode: document.getElementById('invAssetCode').value.trim() || `HW-KTR-${String(inventory.length + 1).padStart(3, '0')}`,
+        name: document.getElementById('invName').value.trim(),
+        category: document.getElementById('invCategory').value,
+        brand: document.getElementById('invBrand').value.trim(),
+        serial: document.getElementById('invSerial').value.trim(),
+        purchaseDate: document.getElementById('invPurchaseDate').value,
+        location: document.getElementById('invLocation').value.trim(),
+        officer: document.getElementById('invOfficer').value.trim(),
+        status: document.getElementById('invStatus').value,
+        notes: document.getElementById('invNotes').value.trim()
+      };
+      if (editId) {
+        const idx = inventory.findIndex(x => x.id === editId);
+        if (idx !== -1) inventory[idx] = asset;
+        showToast('Aset inventory berhasil diperbarui!');
+      } else {
+        inventory.unshift(asset);
+        showToast('Aset inventory baru berhasil ditambahkan!');
+      }
+      saveInventory();
+      closeModal('inventoryModal');
+      renderAll();
+    }
+
+    function confirmDeleteInventory(id) {
+      const item = inventory.find(x => x.id === id);
+      openConfirm('Hapus Aset Inventory?', `Aset "${item ? item.name : id}" akan dihapus dari daftar inventory.`, () => {
+        inventory = inventory.filter(x => x.id !== id);
+        saveInventory();
+        renderAll();
+        showToast('Aset inventory telah dihapus');
+      });
+    }
+
+    function populateInventorySelect() {
+      const sel = document.getElementById('inputFromInventory');
+      if (!sel) return;
+      const current = sel.value;
+      sel.innerHTML = '<option value="">-- Pilih aset dari daftar Inventory --</option>' +
+        inventory.map(i => `<option value="${i.id}">${escapeHtml(i.assetCode)} - ${escapeHtml(i.name)} (${escapeHtml(i.location)})</option>`).join('');
+      sel.value = current;
+    }
+
+    function fillFromInventory(invId) {
+      if (!invId) return;
+      const item = inventory.find(x => x.id === invId);
+      if (!item) return;
+      document.getElementById('inputAssetCode').value = item.assetCode || '';
+      document.getElementById('inputCategory').value = item.category || 'Lainnya';
+      document.getElementById('inputUnitName').value = item.brand ? `${item.name} (${item.brand})` : item.name;
+      document.getElementById('inputLocation').value = item.location || '';
+      document.getElementById('inputOfficer').value = item.officer || '';
+      updateHintByCategory();
+      showToast(`Auto-fill dari ${item.assetCode}`);
+    }
+
+    function quickLogFromInventory(invId) {
+      resetForm();
+      populateInventorySelect();
+      document.getElementById('inputFromInventory').value = invId;
+      fillFromInventory(invId);
+      switchTab('input');
+    }
+
+    function exportInventoryCSV() {
+      if (!inventory.length) return showToast('Tidak ada data inventory untuk diekspor');
+      const headers = ['ID', 'Kode Aset', 'Nama Perangkat', 'Kategori', 'Merk/Model', 'Nomor Seri', 'Lokasi', 'PIC', 'Tanggal Beli', 'Status', 'Catatan'];
+      const rows = inventory.map(i => [
+        i.id, i.assetCode || '', i.name || '', i.category || '', i.brand || '', i.serial || '', i.location || '', i.officer || '', i.purchaseDate || '', i.status || '', (i.notes || '').replace(/"/g, '""')
+      ].map(v => `"${v}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      downloadFile(csv, `OfficeTrack-Inventory-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+      showToast('File CSV Inventory berhasil diunduh!');
     }
 
     // ================= FORM INPUT & EDIT =================
@@ -868,7 +1274,7 @@ self.addEventListener('fetch', (e) => {
       document.getElementById('inputUnitName').value = r.unitName;
       document.getElementById('inputLocation').value = r.location || '';
       document.getElementById('inputOfficer').value = r.officer;
-      document.getElementById('inputActivity').value = r.activity || 'Pengecekan Rutin';
+      document.getElementById('inputActivity').value = r.activity || 'Cek Rutin';
       document.getElementById('inputMetric').value = r.metric || '';
       document.getElementById('inputDateTime').value = r.dateTime;
       document.getElementById('inputNotes').value = r.notes || '';
@@ -1017,10 +1423,68 @@ self.addEventListener('fetch', (e) => {
     }
 
     function exportJSON() {
-      if (!records.length) return showToast('Tidak ada data untuk diekspor');
-      const json = JSON.stringify(records, null, 2);
-      downloadFile(json, `UtilityTrack-Backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
-      showToast('File JSON berhasil diunduh!');
+      if (!records.length && !inventory.length) return showToast('Tidak ada data untuk diekspor');
+      const payload = { version: 2, exportedAt: new Date().toISOString(), inventory, logs: records };
+      const json = JSON.stringify(payload, null, 2);
+      downloadFile(json, `OfficeTrack-Backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      showToast('File JSON backup berhasil diunduh!');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            records = parsed;
+            saveRecords();
+            renderAll();
+            showToast(`Berhasil restore ${records.length} log rekap!`);
+          } else if (parsed && (Array.isArray(parsed.inventory) || Array.isArray(parsed.logs))) {
+            if (Array.isArray(parsed.inventory)) { inventory = parsed.inventory; saveInventory(); }
+            if (Array.isArray(parsed.logs)) { records = parsed.logs; saveRecords(); }
+            renderAll();
+            showToast(`Restore selesai: ${inventory.length} aset & ${records.length} rekap!`);
+          } else {
+            throw new Error('Format JSON tidak valid');
+          }
+        } catch (err) {
+          showToast('Gagal restore JSON: ' + err.message);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmClearAll() {
+      openConfirm('Hapus Semua Data?', 'Seluruh data lokal inventory & riwayat rekap OfficeTrack akan dikosongkan.', () => {
+        records = [];
+        inventory = [];
+        saveRecords();
+        saveInventory();
+        renderAll();
+        showToast('Semua data lokal telah dihapus');
+      });
+    }
+
+    function loadSampleData() {
+      inventory = getSampleInventory();
+      records = getSampleData();
+      saveInventory();
+      saveRecords();
+      renderAll();
+      showToast('Data contoh inventory & rekap berhasil dimuat!');
+    }
+
+    function confirmDelete(id) {
+      openConfirm('Hapus Data Rekap?', 'Log rekap yang dihapus tidak dapat dikembalikan.', () => {
+        records = records.filter(r => r.id !== id);
+        saveRecords();
+        renderAll();
+        showToast('Data rekap berhasil dihapus');
+      });
     }
 
     function downloadFile(content, filename, mimeType) {
@@ -1066,11 +1530,17 @@ self.addEventListener('fetch', (e) => {
       btn.textContent = 'Mengupload...';
 
       try {
+        const dbPayload = {
+          version: 2,
+          updatedAt: new Date().toISOString(),
+          inventory,
+          logs: records
+        };
         const payload = {
-          description: 'OfficeTrack - Database Online Hardware Kantor (JSON)',
+          description: 'OfficeTrack - Database Online Inventory & Rekap Hardware Kantor (JSON)',
           public: false,
           files: {
-            'officetrack-data.json': { content: JSON.stringify(records, null, 2) }
+            'officetrack-data.json': { content: JSON.stringify(dbPayload, null, 2) }
           }
         };
         const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
@@ -1118,7 +1588,15 @@ self.addEventListener('fetch', (e) => {
         const data = await res.json();
         const file = data.files['officetrack-data.json'];
         if (!file) throw new Error('File officetrack-data.json tidak ditemukan di Gist');
-        records = JSON.parse(file.content);
+        const parsed = JSON.parse(file.content);
+        if (Array.isArray(parsed)) {
+          records = parsed;
+        } else {
+          if (Array.isArray(parsed.inventory)) inventory = parsed.inventory;
+          if (Array.isArray(parsed.logs)) records = parsed.logs;
+          else if (Array.isArray(parsed.rekap)) records = parsed.rekap;
+        }
+        saveInventory();
         saveRecords();
         renderAll();
         const lastSync = new Date().toLocaleString('id-ID');
@@ -1172,6 +1650,9 @@ self.addEventListener('fetch', (e) => {
     function statusBadge(status) {
       if (status === 'Rusak/Kritis' || status === 'Kritis') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">Rusak/Kritis</span>';
       if (status === 'Perlu Perhatian' || status === 'Peringatan') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Perlu Perhatian</span>';
+      if (status === 'Dipinjam') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Dipinjam</span>';
+      if (status === 'Nonaktif') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Nonaktif</span>';
+      if (status === 'Aktif/Normal') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Aktif/Normal</span>';
       return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Normal</span>';
     }
 
