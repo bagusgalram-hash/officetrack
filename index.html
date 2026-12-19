@@ -81,6 +81,11 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <!-- Badge User Aktif -->
+        <button id="userBadgeBtn" type="button" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition max-w-[115px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0"></span>
+          <span id="currentUserName" class="truncate">Login</span>
+        </button>
         <!-- Indikator Status Online / Offline -->
         <span id="networkBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -257,139 +262,6 @@
         <div id="inventoryList" class="space-y-3"></div>
       </section>
 
-      <!-- ================= TAB 2: FORM INPUT ================= -->
-      <section id="tab-input" class="hidden space-y-4 fade-in">
-        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h2 id="formTitle" class="text-base font-bold text-slate-900 dark:text-white">Tambah Rekap Hardware</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Catat aset, maintenance & utilitas hardware kantor</p>
-            </div>
-            <button id="cancelEditBtn" onclick="resetForm()" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 dark:bg-rose-900/30 px-2.5 py-1 rounded-lg">
-              Batal Edit
-            </button>
-          </div>
-
-          <form id="utilityForm" class="space-y-3.5" onsubmit="handleFormSubmit(event)">
-            <input type="hidden" id="editId" value="" />
-
-            <!-- Pilihan Cepat dari Inventory -->
-            <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-900/20 border border-teal-200/70 dark:border-teal-800/60">
-              <label for="inputFromInventory" class="block text-[11px] font-bold text-teal-800 dark:text-teal-300 mb-1">Pilih Cepat dari Inventory (Auto-Fill)</label>
-              <select id="inputFromInventory" onchange="fillFromInventory(this.value)" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="">-- Pilih aset dari daftar Inventory --</option>
-              </select>
-            </div>
-
-            <!-- Tanggal/Waktu & Kode Aset -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="inputDateTime" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tanggal & Waktu</label>
-                <input id="inputDateTime" type="datetime-local" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-              <div>
-                <label for="inputAssetCode" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kode Aset / No. Inventaris</label>
-                <div class="flex gap-1.5">
-                  <input id="inputAssetCode" type="text" placeholder="Auto: HW-KTR-001" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-                  <button type="button" onclick="generateAssetCode()" title="Auto-Generate" class="px-2.5 rounded-xl bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-xs font-bold shrink-0">Auto</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kategori Hardware Kantor -->
-            <div>
-              <label for="inputCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategori Hardware Kantor</label>
-              <select id="inputCategory" required onchange="updateHintByCategory()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                <option value="PC / Komputer Desktop">PC / Komputer Desktop</option>
-                <option value="Laptop / Notebook">Laptop / Notebook</option>
-                <option value="Printer & Scanner">Printer & Scanner</option>
-                <option value="Jaringan (Router/Switch/AP)">Jaringan (Router, Switch, AP)</option>
-                <option value="UPS & Stabilizer">UPS & Stabilizer</option>
-                <option value="Monitor / Proyektor">Monitor / Proyektor</option>
-                <option value="Server / NAS">Server / NAS</option>
-                <option value="AC & Utilitas Ruang Server">AC & Utilitas Ruang Server</option>
-                <option value="Lainnya">Lainnya</option>
-              </select>
-            </div>
-
-            <!-- Nama Unit / Merk & Tipe -->
-            <div>
-              <label for="inputUnitName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Unit / Merk & Tipe</label>
-              <input id="inputUnitName" type="text" required placeholder="Contoh: Printer Epson L3210, Laptop ThinkPad T14" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-
-            <!-- Lokasi & PIC -->
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="inputLocation" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Lokasi / Divisi</label>
-                <input id="inputLocation" type="text" required placeholder="Ruang IT, Lt. 2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-              <div>
-                <label for="inputOfficer" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC / Pengguna</label>
-                <input id="inputOfficer" type="text" required placeholder="Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-            </div>
-
-            <!-- Jenis Kegiatan & Metrik/Nilai -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="inputActivity" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Jenis Kegiatan</label>
-                <select id="inputActivity" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
-                  <option value="Cek Rutin">Cek Rutin</option>
-                  <option value="Perbaikan">Perbaikan</option>
-                  <option value="Penggantian Part">Penggantian Part</option>
-                  <option value="Pembersihan">Pembersihan</option>
-                  <option value="Instalasi">Instalasi</option>
-                  <option value="Kalibrasi">Kalibrasi</option>
-                  <option value="Lainnya">Lainnya</option>
-                </select>
-              </div>
-              <div>
-                <label for="inputMetric" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Metrik / Nilai (Opsional)</label>
-                <input id="inputMetric" type="text" placeholder="Contoh: Rp 150.000 / 21°C / 85%" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-              </div>
-            </div>
-
-            <!-- Status Kondisi -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Status Kondisi Hardware</label>
-              <div class="grid grid-cols-3 gap-2">
-                <label class="cursor-pointer">
-                  <input type="radio" name="status" value="Normal" checked class="peer sr-only" />
-                  <div class="text-center py-2 px-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 peer-checked:bg-emerald-500 peer-checked:text-white peer-checked:border-emerald-500 transition">
-                    Normal
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="status" value="Perlu Perhatian" class="peer sr-only" />
-                  <div class="text-center py-2 px-1 rounded-xl border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
-                    Perlu Perhatian
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="status" value="Rusak/Kritis" class="peer sr-only" />
-                  <div class="text-center py-2 px-1 rounded-xl border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 peer-checked:bg-rose-500 peer-checked:text-white peer-checked:border-rose-500 transition">
-                    Rusak/Kritis
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <!-- Catatan -->
-            <div>
-              <label for="inputNotes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Detail / Tindakan (Opsional)</label>
-              <textarea id="inputNotes" rows="2" placeholder="Misal: Ganti tinta hitam, bersihkan debu fan CPU..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-            </div>
-
-            <!-- Tombol Simpan -->
-            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700 text-white text-sm font-bold shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              <span id="submitBtnText">Simpan Rekap Hardware</span>
-            </button>
-          </form>
-        </div>
-      </section>
-
       <!-- ================= TAB 3: RIWAYAT & REKAP ================= -->
       <section id="tab-history" class="hidden space-y-3.5 fade-in">
         <!-- Search & Filter Bar -->
@@ -478,12 +350,36 @@
           <div class="space-y-2.5">
             <div>
               <label for="ghToken" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">GitHub Personal Access Token (scope: gist)</label>
-              <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <div class="relative">
+                <input id="ghToken" type="password" oninput="autoSaveGitHubConfig()" autocomplete="off" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full pl-3 pr-16 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <button type="button" onclick="toggleTokenVisibility()" id="btnToggleToken" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-200">Lihat</button>
+              </div>
             </div>
             <div>
               <label for="ghGistId" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Gist ID (Kosongkan untuk buat Gist baru saat Push)</label>
-              <input id="ghGistId" type="text" placeholder="Contoh: a1b2c3d4e5f6g7h8i9j0" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <input id="ghGistId" type="text" oninput="autoSaveGitHubConfig()" autocomplete="off" placeholder="Contoh: a1b2c3d4e5f6g7h8i9j0" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
+            <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <div>
+                <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">Auto-Sync Otomatis</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Push saat ada perubahan & Pull saat buka app</p>
+              </div>
+              <input id="ghAutoSync" type="checkbox" onchange="saveGitHubConfig()" class="w-4 h-4 accent-teal-600 rounded" />
+            </label>
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div>
+                <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">Interval Cek Update</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Tarik data terbaru dari Gist secara berkala</p>
+              </div>
+              <select id="ghPollInterval" onchange="saveGitHubConfig()" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="0">Manual</option>
+                <option value="5">5 detik</option>
+                <option value="30">30 detik</option>
+                <option value="60">1 menit</option>
+                <option value="300">5 menit</option>
+              </select>
+            </div>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">✓ Token & Gist ID otomatis tersimpan di perangkat ini.</p>
             <button onclick="saveGitHubConfig()" class="w-full py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 text-white text-xs font-bold transition">
               Simpan Konfigurasi GitHub
             </button>
@@ -500,6 +396,22 @@
             </button>
           </div>
           <p id="ghLastSync" class="text-[11px] text-slate-500 dark:text-slate-400 text-center">Belum pernah disinkronkan ke GitHub.</p>
+        </div>
+
+        <!-- Card Manajemen Data Lokal -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Akun & Sesi Pengguna</h2>
+              <p id="sessionInfoText" class="text-xs text-slate-500 dark:text-slate-400">Belum login</p>
+            </div>
+            <button onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">
+              Ganti Akun
+            </button>
+          </div>
+          <button onclick="logoutUser()" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs font-bold transition">
+            Logout / Kunci Aplikasi
+          </button>
         </div>
 
         <!-- Card Manajemen Data Lokal -->
@@ -530,7 +442,7 @@
 
     <!-- Bottom Navigation Bar (Android Style) -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 pt-1.5 safe-bottom">
-      <div class="grid grid-cols-5 gap-0.5">
+      <div class="grid grid-cols-4 gap-1">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-teal-600 dark:text-teal-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
           <span class="text-[10px] font-semibold mt-0.5">Ringkasan</span>
@@ -538,10 +450,6 @@
         <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
           <span class="text-[10px] font-semibold mt-0.5">Inventory</span>
-        </button>
-        <button onclick="switchTab('input')" data-tab="input" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          <span class="text-[10px] font-semibold mt-0.5">Input</span>
         </button>
         <button onclick="switchTab('history')" data-tab="history" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
@@ -558,6 +466,48 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]">
     <span id="toastText">Berhasil</span>
+  </div>
+
+  <!-- Modal User Login / Register Lokal -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-2xl modal-enter space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Login OfficeTrack</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Masuk untuk mencatat PIC & akses rekap</p>
+        </div>
+        <button id="closeLoginModalBtn" type="button" onclick="closeModal('loginModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500">✕</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3">
+        <div>
+          <label for="loginUsername" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Username / Nama Lengkap</label>
+          <input id="loginUsername" type="text" required placeholder="Contoh: admin_it atau Budi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIN / Password (Opsional untuk akun baru)</label>
+          <input id="loginPassword" type="password" placeholder="Masukkan PIN/password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="loginRole" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Role</label>
+          <select id="loginRole" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="Admin IT">Admin IT</option>
+            <option value="Teknisi">Teknisi</option>
+            <option value="Viewer">Viewer</option>
+          </select>
+        </div>
+        <p id="loginErrorText" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-blue-600 text-white text-xs font-bold shadow-md transition">
+          Masuk / Daftar Lokal
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+        <button type="button" onclick="quickDemoLogin()" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+          Masuk Demo (Admin IT)
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Modal Tambah / Edit Aset Inventory -->
@@ -740,25 +690,18 @@ self.addEventListener('fetch', (e) => {
     const INVENTORY_KEY = 'officetrack_inventory_v1';
     const GH_CONFIG_KEY = 'officetrack_gh_config_v1';
     const THEME_KEY = 'officetrack_theme_v1';
-
-    const CATEGORY_HINTS = {
-      'PC / Komputer Desktop': 'Misal: RAM 16GB / Cek kipas & pasta / Rp 100.000',
-      'Laptop / Notebook': 'Misal: Kesehatan baterai 88% / Ganti SSD',
-      'Printer & Scanner': 'Misal: Page count 12.450 / Tinta hitam 30%',
-      'Jaringan (Router/Switch/AP)': 'Misal: Uptime 99.9% / Port 4 normal',
-      'UPS & Stabilizer': 'Misal: Kapasitas baterai 75% / Beban 400W',
-      'Monitor / Proyektor': 'Misal: Jam lampu 1.200 jam / HDMI normal',
-      'Server / NAS': 'Misal: RAID OK / Disk terpakai 62%',
-      'AC & Utilitas Ruang Server': 'Misal: Suhu 20°C / Cuci filter AC',
-      'Lainnya': 'Misal: Kondisi fisik baik / Rp 50.000'
-    };
+    const USERS_KEY = 'officetrack_users_v1';
+    const SESSION_KEY = 'officetrack_session_v1';
 
     let records = [];
     let inventory = [];
     let trendChartInstance = null;
     let pendingConfirmAction = null;
-
-    // Data contoh master inventory hardware kantor
+    let autoSyncTimer = null;
+    let pollSyncTimer = null;
+    let isAutoSyncing = false;
+    let users = [];
+    let currentSession = null;
     function getSampleInventory() {
       return [
         {
@@ -852,14 +795,27 @@ self.addEventListener('fetch', (e) => {
     // ================= INISIALISASI =================
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      initAuth();
       loadInventory();
       loadRecords();
       loadGitHubConfig();
-      setDefaultDateTime();
       updateNetworkStatus();
-      window.addEventListener('online', updateNetworkStatus);
+      window.addEventListener('online', () => {
+        updateNetworkStatus();
+        triggerAutoSync('push');
+      });
       window.addEventListener('offline', updateNetworkStatus);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isAutoSyncReady()) {
+          pullFromGitHub(true);
+        }
+      });
       renderAll();
+      // Auto-Pull saat aplikasi dibuka jika Auto-Sync aktif
+      setTimeout(() => {
+        if (isAutoSyncReady()) pullFromGitHub(true);
+      }, 600);
+      setupPollingSync();
     });
 
     function initTheme() {
@@ -896,6 +852,7 @@ self.addEventListener('fetch', (e) => {
 
     function saveInventory() {
       localStorage.setItem(INVENTORY_KEY, JSON.stringify(inventory));
+      scheduleAutoSync();
     }
 
     function loadRecords() {
@@ -910,17 +867,116 @@ self.addEventListener('fetch', (e) => {
 
     function saveRecords() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      scheduleAutoSync();
     }
 
-    function setDefaultDateTime() {
-      const now = new Date();
-      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      document.getElementById('inputDateTime').value = now.toISOString().slice(0, 16);
+    // ================= USER LOGIN (LOKAL) =================
+    function hashPin(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) - h) + str.charCodeAt(i);
+        h |= 0;
+      }
+      return String(h);
+    }
+
+    function initAuth() {
+      try {
+        users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      } catch {
+        users = [];
+      }
+      if (!users.length) {
+        users = [
+          { username: 'admin_it', role: 'Admin IT', pinHash: hashPin('1234') },
+          { username: 'teknisi', role: 'Teknisi', pinHash: hashPin('1234') }
+        ];
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+      try {
+        currentSession = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      } catch {
+        currentSession = null;
+      }
+      updateAuthUI();
+      if (!currentSession) {
+        openLoginModal(true);
+      }
+    }
+
+    function updateAuthUI() {
+      const nameEl = document.getElementById('currentUserName');
+      const infoEl = document.getElementById('sessionInfoText');
+      if (currentSession) {
+        if (nameEl) nameEl.textContent = currentSession.username;
+        if (infoEl) infoEl.textContent = `Login sebagai ${currentSession.username} (${currentSession.role})`;
+      } else {
+        if (nameEl) nameEl.textContent = 'Login';
+        if (infoEl) infoEl.textContent = 'Belum login';
+      }
+    }
+
+    function openLoginModal(forceLock = false) {
+      const errEl = document.getElementById('loginErrorText');
+      if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+      const closeBtn = document.getElementById('closeLoginModalBtn');
+      if (closeBtn) closeBtn.classList.toggle('hidden', Boolean(forceLock && !currentSession));
+      if (currentSession) {
+        document.getElementById('loginUsername').value = currentSession.username;
+        document.getElementById('loginRole').value = currentSession.role || 'Admin IT';
+      }
+      openModal('loginModal');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const role = document.getElementById('loginRole').value;
+      const errEl = document.getElementById('loginErrorText');
+
+      if (!username) return;
+      const existing = users.find(u => u.username === username);
+      const pinHash = hashPin(password || '');
+
+      if (existing) {
+        if (existing.pinHash && existing.pinHash !== hashPin('') && existing.pinHash !== pinHash) {
+          errEl.textContent = 'PIN / Password salah untuk akun ini.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        existing.role = role;
+      } else {
+        users.push({ username, role, pinHash });
+      }
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+      currentSession = { username, role, loginAt: new Date().toISOString() };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      updateAuthUI();
+      closeModal('loginModal');
+      showToast(`Selamat datang, ${username} (${role})`);
+    }
+
+    function quickDemoLogin() {
+      currentSession = { username: 'admin_it', role: 'Admin IT', loginAt: new Date().toISOString() };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+      updateAuthUI();
+      closeModal('loginModal');
+      showToast('Masuk sebagai admin_it (Demo)');
+    }
+
+    function logoutUser() {
+      currentSession = null;
+      localStorage.removeItem(SESSION_KEY);
+      updateAuthUI();
+      openLoginModal(true);
+      showToast('Sesi telah dikunci');
     }
 
     // ================= NAVIGASI TAB =================
     function switchTab(tabName) {
-      ['dashboard', 'inventory', 'input', 'history', 'settings'].forEach(t => {
+      ['dashboard', 'inventory', 'history', 'settings'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -932,7 +988,6 @@ self.addEventListener('fetch', (e) => {
       });
       if (tabName === 'dashboard') { renderDashboard(); renderChart(); }
       if (tabName === 'inventory') { renderInventory(); }
-      if (tabName === 'input') { populateInventorySelect(); }
       if (tabName === 'history') { renderHistory(); }
     }
 
@@ -941,7 +996,6 @@ self.addEventListener('fetch', (e) => {
       renderDashboard();
       renderChart();
       renderInventory();
-      populateInventorySelect();
       renderHistory();
     }
 
@@ -1198,11 +1252,28 @@ self.addEventListener('fetch', (e) => {
     }
 
     function quickLogFromInventory(invId) {
-      resetForm();
-      populateInventorySelect();
-      document.getElementById('inputFromInventory').value = invId;
-      fillFromInventory(invId);
-      switchTab('input');
+      const item = inventory.find(x => x.id === invId);
+      if (!item) return;
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      const entry = {
+        id: 'OT-' + Date.now().toString().slice(-6),
+        assetCode: item.assetCode || '',
+        category: item.category || 'Lainnya',
+        unitName: item.brand ? `${item.name} (${item.brand})` : item.name,
+        location: item.location || '-',
+        officer: (currentSession && currentSession.username) || item.officer || '-',
+        activity: 'Cek Rutin',
+        metric: item.status || '',
+        dateTime: now.toISOString().slice(0, 16),
+        status: item.status === 'Rusak/Kritis' ? 'Rusak/Kritis' : (item.status === 'Perlu Perhatian' ? 'Perlu Perhatian' : 'Normal'),
+        notes: 'Dicatat cepat dari master Inventory.'
+      };
+      records.unshift(entry);
+      saveRecords();
+      renderAll();
+      showToast(`Rekap cepat dibuat untuk ${item.assetCode}`);
+      switchTab('history');
     }
 
     function exportInventoryCSV() {
@@ -1214,88 +1285,6 @@ self.addEventListener('fetch', (e) => {
       const csv = [headers.join(','), ...rows].join('\n');
       downloadFile(csv, `OfficeTrack-Inventory-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
       showToast('File CSV Inventory berhasil diunduh!');
-    }
-
-    // ================= FORM INPUT & EDIT =================
-    function updateHintByCategory() {
-      const cat = document.getElementById('inputCategory').value;
-      document.getElementById('inputMetric').placeholder = CATEGORY_HINTS[cat] || 'Opsional';
-    }
-
-    function generateAssetCode() {
-      const nextNum = String(records.length + 1).padStart(3, '0');
-      document.getElementById('inputAssetCode').value = `HW-KTR-${nextNum}`;
-    }
-
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const editId = document.getElementById('editId').value;
-      const status = document.querySelector('input[name="status"]:checked').value;
-      let assetCode = document.getElementById('inputAssetCode').value.trim();
-      if (!assetCode) {
-        assetCode = `HW-KTR-${String(records.length + 1).padStart(3, '0')}`;
-      }
-
-      const entry = {
-        id: editId || 'OT-' + Date.now().toString().slice(-6),
-        assetCode,
-        category: document.getElementById('inputCategory').value,
-        unitName: document.getElementById('inputUnitName').value.trim(),
-        location: document.getElementById('inputLocation').value.trim(),
-        officer: document.getElementById('inputOfficer').value.trim(),
-        activity: document.getElementById('inputActivity').value,
-        metric: document.getElementById('inputMetric').value.trim(),
-        dateTime: document.getElementById('inputDateTime').value,
-        status,
-        notes: document.getElementById('inputNotes').value.trim()
-      };
-
-      if (editId) {
-        const idx = records.findIndex(r => r.id === editId);
-        if (idx !== -1) records[idx] = entry;
-        showToast('Data rekap hardware berhasil diperbarui!');
-      } else {
-        records.unshift(entry);
-        showToast('Rekap hardware baru berhasil disimpan!');
-      }
-
-      saveRecords();
-      resetForm();
-      renderAll();
-      switchTab('history');
-    }
-
-    function editRecord(id) {
-      const r = records.find(item => item.id === id);
-      if (!r) return;
-      document.getElementById('editId').value = r.id;
-      document.getElementById('inputAssetCode').value = r.assetCode || '';
-      document.getElementById('inputCategory').value = r.category;
-      document.getElementById('inputUnitName').value = r.unitName;
-      document.getElementById('inputLocation').value = r.location || '';
-      document.getElementById('inputOfficer').value = r.officer;
-      document.getElementById('inputActivity').value = r.activity || 'Cek Rutin';
-      document.getElementById('inputMetric').value = r.metric || '';
-      document.getElementById('inputDateTime').value = r.dateTime;
-      document.getElementById('inputNotes').value = r.notes || '';
-      const radio = document.querySelector(`input[name="status"][value="${r.status}"]`);
-      if (radio) radio.checked = true;
-
-      document.getElementById('formTitle').textContent = 'Edit Rekap Hardware';
-      document.getElementById('submitBtnText').textContent = 'Perbarui Rekap';
-      document.getElementById('cancelEditBtn').classList.remove('hidden');
-      updateHintByCategory();
-      switchTab('input');
-    }
-
-    function resetForm() {
-      document.getElementById('utilityForm').reset();
-      document.getElementById('editId').value = '';
-      document.getElementById('formTitle').textContent = 'Tambah Rekap Hardware';
-      document.getElementById('submitBtnText').textContent = 'Simpan Rekap Hardware';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
-      setDefaultDateTime();
-      updateHintByCategory();
     }
 
     // ================= RIWAYAT & FILTER =================
@@ -1505,29 +1494,117 @@ self.addEventListener('fetch', (e) => {
         const cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
         document.getElementById('ghToken').value = cfg.token || '';
         document.getElementById('ghGistId').value = cfg.gistId || '';
+        const autoEl = document.getElementById('ghAutoSync');
+        if (autoEl) autoEl.checked = Boolean(cfg.autoSync);
+        const pollEl = document.getElementById('ghPollInterval');
+        if (pollEl) pollEl.value = String(cfg.pollInterval ?? 5);
         if (cfg.lastSync) {
           document.getElementById('ghLastSync').textContent = `Sinkronisasi terakhir: ${cfg.lastSync}`;
-          document.getElementById('syncStatusText').textContent = `Terhubung GitHub (${cfg.gistId ? cfg.gistId.slice(0, 8) + '...' : 'Aktif'})`;
+          document.getElementById('syncStatusText').textContent = `${cfg.autoSync ? 'Auto-Sync' : 'Terhubung'} GitHub (${cfg.gistId ? cfg.gistId.slice(0, 8) + '...' : 'Aktif'})`;
+        } else if (cfg.token && cfg.gistId) {
+          document.getElementById('syncStatusText').textContent = `Siap Sync (${cfg.gistId.slice(0, 8)}...)`;
         }
       } catch {}
+    }
+
+    function autoSaveGitHubConfig() {
+      const token = document.getElementById('ghToken').value.trim();
+      const gistId = document.getElementById('ghGistId').value.trim();
+      const autoSync = Boolean(document.getElementById('ghAutoSync')?.checked);
+      const pollInterval = Number(document.getElementById('ghPollInterval')?.value ?? 5);
+      try {
+        const existing = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ ...existing, token, gistId, autoSync, pollInterval }));
+        if (token && gistId && !existing.lastSync) {
+          document.getElementById('syncStatusText').textContent = `Siap Sync (${gistId.slice(0, 8)}...)`;
+        }
+        setupPollingSync();
+      } catch {}
+    }
+
+    function setupPollingSync() {
+      if (pollSyncTimer) {
+        clearInterval(pollSyncTimer);
+        pollSyncTimer = null;
+      }
+      try {
+        const cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
+        const sec = Number(cfg.pollInterval || 0);
+        if (!sec || !cfg.autoSync || !cfg.gistId) return;
+        pollSyncTimer = setInterval(() => {
+          if (navigator.onLine && !document.hidden && !isAutoSyncing) {
+            pullFromGitHub(true);
+          }
+        }, sec * 1000);
+      } catch {}
+    }
+
+    function toggleTokenVisibility() {
+      const input = document.getElementById('ghToken');
+      const btn = document.getElementById('btnToggleToken');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Tutup';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Lihat';
+      }
     }
 
     function saveGitHubConfig() {
       const token = document.getElementById('ghToken').value.trim();
       const gistId = document.getElementById('ghGistId').value.trim();
+      const autoSync = Boolean(document.getElementById('ghAutoSync')?.checked);
+      const pollInterval = Number(document.getElementById('ghPollInterval')?.value ?? 5);
       const existing = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
-      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ ...existing, token, gistId }));
-      showToast('Konfigurasi GitHub disimpan!');
+      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ ...existing, token, gistId, autoSync, pollInterval }));
+      document.getElementById('syncStatusText').textContent = autoSync && token
+        ? `Auto-Sync Aktif (${gistId ? gistId.slice(0, 8) + '...' : 'Siap'})`
+        : 'Mode Lokal (Siap Sync GitHub)';
+      setupPollingSync();
+      showToast(autoSync ? 'Auto-Sync & interval update disimpan!' : 'Konfigurasi GitHub disimpan!');
     }
 
-    async function pushToGitHub() {
+    function isAutoSyncReady() {
+      if (!navigator.onLine) return false;
+      try {
+        const cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
+        return Boolean(cfg.autoSync && cfg.token && cfg.gistId);
+      } catch {
+        return false;
+      }
+    }
+
+    function scheduleAutoSync() {
+      if (!isAutoSyncReady()) return;
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        triggerAutoSync('push');
+      }, 1500);
+    }
+
+    function triggerAutoSync(mode = 'push') {
+      if (!isAutoSyncReady() || isAutoSyncing) return;
+      if (mode === 'pull') pullFromGitHub(true);
+      else pushToGitHub(true);
+    }
+
+    async function pushToGitHub(silent = false) {
       const token = document.getElementById('ghToken').value.trim();
       let gistId = document.getElementById('ghGistId').value.trim();
-      if (!token) return showToast('Masukkan GitHub Personal Access Token terlebih dahulu!');
+      if (!token) {
+        if (!silent) showToast('Masukkan GitHub Personal Access Token terlebih dahulu!');
+        return;
+      }
 
+      isAutoSyncing = true;
       const btn = document.getElementById('btnPushGh');
-      btn.disabled = true;
-      btn.textContent = 'Mengupload...';
+      if (!silent) {
+        btn.disabled = true;
+        btn.textContent = 'Mengupload...';
+      } else {
+        document.getElementById('syncStatusText').textContent = 'Auto-Sync: Mengupload...';
+      }
 
       try {
         const dbPayload = {
@@ -1558,27 +1635,41 @@ self.addEventListener('fetch', (e) => {
         const data = await res.json();
         gistId = data.id;
         document.getElementById('ghGistId').value = gistId;
+        const autoSync = Boolean(document.getElementById('ghAutoSync')?.checked);
+        const pollInterval = Number(document.getElementById('ghPollInterval')?.value ?? 5);
         const lastSync = new Date().toLocaleString('id-ID');
-        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ token, gistId, lastSync }));
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ token, gistId, autoSync, pollInterval, lastSync }));
         document.getElementById('ghLastSync').textContent = `Sinkronisasi terakhir: ${lastSync}`;
-        document.getElementById('syncStatusText').textContent = `Terhubung GitHub (${gistId.slice(0, 8)}...)`;
-        showToast('Berhasil Push data ke GitHub Gist!');
+        document.getElementById('syncStatusText').textContent = `${autoSync ? 'Auto-Sync' : 'Terhubung'} GitHub (${gistId.slice(0, 8)}...)`;
+        if (!silent) showToast('Berhasil Push data ke GitHub Gist!');
       } catch (err) {
-        showToast('Gagal Push ke GitHub: ' + err.message);
+        if (!silent) showToast('Gagal Push ke GitHub: ' + err.message);
+        else document.getElementById('syncStatusText').textContent = 'Auto-Sync gagal (cek koneksi/token)';
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0-12L7 8m5-5l5 5"/></svg>Push (Upload)`;
+        isAutoSyncing = false;
+        if (!silent) {
+          btn.disabled = false;
+          btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0-12L7 8m5-5l5 5"/></svg>Push (Upload)`;
+        }
       }
     }
 
-    async function pullFromGitHub() {
+    async function pullFromGitHub(silent = false) {
       const token = document.getElementById('ghToken').value.trim();
       const gistId = document.getElementById('ghGistId').value.trim();
-      if (!gistId) return showToast('Masukkan Gist ID untuk menarik data!');
+      if (!gistId) {
+        if (!silent) showToast('Masukkan Gist ID untuk menarik data!');
+        return;
+      }
 
+      isAutoSyncing = true;
       const btn = document.getElementById('btnPullGh');
-      btn.disabled = true;
-      btn.textContent = 'Menarik...';
+      if (!silent) {
+        btn.disabled = true;
+        btn.textContent = 'Menarik...';
+      } else {
+        document.getElementById('syncStatusText').textContent = 'Auto-Sync: Menarik data...';
+      }
 
       try {
         const headers = { 'Accept': 'application/vnd.github.v3+json' };
@@ -1596,19 +1687,26 @@ self.addEventListener('fetch', (e) => {
           if (Array.isArray(parsed.logs)) records = parsed.logs;
           else if (Array.isArray(parsed.rekap)) records = parsed.rekap;
         }
-        saveInventory();
-        saveRecords();
+        // Simpan langsung ke localStorage tanpa memicu auto-push balik
+        localStorage.setItem(INVENTORY_KEY, JSON.stringify(inventory));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
         renderAll();
+        const autoSync = Boolean(document.getElementById('ghAutoSync')?.checked);
+        const pollInterval = Number(document.getElementById('ghPollInterval')?.value ?? 5);
         const lastSync = new Date().toLocaleString('id-ID');
-        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ token, gistId, lastSync }));
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ token, gistId, autoSync, pollInterval, lastSync }));
         document.getElementById('ghLastSync').textContent = `Sinkronisasi terakhir: ${lastSync}`;
-        document.getElementById('syncStatusText').textContent = `Terhubung GitHub (${gistId.slice(0, 8)}...)`;
-        showToast('Berhasil Pull data dari GitHub!');
+        document.getElementById('syncStatusText').textContent = `${autoSync ? 'Auto-Sync' : 'Terhubung'} GitHub (${gistId.slice(0, 8)}...)`;
+        if (!silent) showToast('Berhasil Pull data dari GitHub!');
       } catch (err) {
-        showToast('Gagal Pull dari GitHub: ' + err.message);
+        if (!silent) showToast('Gagal Pull dari GitHub: ' + err.message);
+        else document.getElementById('syncStatusText').textContent = 'Auto-Sync gagal (cek koneksi/Gist)';
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 21V9m0 12l-5-5m5 5l5-5"/></svg>Pull (Tarik)`;
+        isAutoSyncing = false;
+        if (!silent) {
+          btn.disabled = false;
+          btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 21V9m0 12l-5-5m5 5l5-5"/></svg>Pull (Tarik)`;
+        }
       }
     }
 
