@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Chart.js untuk Grafik Tren -->
+  <!-- Manifest PWA -->
   <link rel="manifest" href="./manifest.json" />
+  <!-- Chart.js untuk Grafik Tren -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>
     tailwind.config = {
@@ -207,7 +208,7 @@
         </div>
       </section>
 
-      <!-- ================= TAB INVENTORY (BARU) ================= -->
+      <!-- ================= TAB 2: INVENTORY ================= -->
       <section id="tab-inventory" class="hidden space-y-3.5 fade-in">
         <!-- Header & Tombol Tambah Aset -->
         <div class="flex items-center justify-between gap-2">
@@ -221,6 +222,22 @@
           </button>
         </div>
 
+        <!-- Filter Kategori Aset (Chip + Counter) -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+              </svg>
+              <h3 class="text-xs font-bold text-slate-900 dark:text-white">Filter Kategori Aset</h3>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              Total: <b id="invChipTotalCount">0</b> aset
+            </span>
+          </div>
+          <div id="invCategoryChips" class="flex flex-wrap gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/70"></div>
+        </div>
+
         <!-- Search & Filter Inventory -->
         <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2.5">
           <div class="relative">
@@ -228,7 +245,7 @@
             <input id="invSearchInput" type="text" oninput="renderInventory()" placeholder="Cari nama, kode aset, S/N, lokasi, PIC..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <select id="invFilterCategory" onchange="renderInventory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="invFilterCategory" onchange="syncChipFromSelects(); renderInventory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="Semua">Semua Kategori</option>
               <option value="PC / Komputer Desktop">PC / Desktop</option>
               <option value="Laptop / Notebook">Laptop</option>
@@ -238,9 +255,22 @@
               <option value="Monitor / Proyektor">Monitor / Proyektor</option>
               <option value="Server / NAS">Server / NAS</option>
               <option value="AC & Utilitas Ruang Server">AC & Ruang Server</option>
+              <option value="CPU">CPU</option>
+              <option value="Handheld">Handheld</option>
+              <option value="LCD Monitor">LCD Monitor</option>
+              <option value="Printer Barcode">Printer Barcode</option>
+              <option value="Printer Doc">Printer Doc</option>
+              <option value="Printer Thermal">Printer Thermal</option>
+              <option value="Monitor Forklift">Monitor Forklift</option>
+              <option value="LQLX">LQLX</option>
+              <option value="AP Router">AP Router</option>
+              <option value="Gun Scanner">Gun Scanner</option>
+              <option value="Scanner">Scanner</option>
+              <option value="HT">HT</option>
+              <option value="Switch">Switch</option>
               <option value="Lainnya">Lainnya</option>
             </select>
-            <select id="invFilterStatus" onchange="renderInventory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <select id="invFilterStatus" onchange="syncChipFromSelects(); renderInventory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="Semua">Semua Status</option>
               <option value="Aktif/Normal">Aktif / Normal</option>
               <option value="Perlu Perhatian">Perlu Perhatian</option>
@@ -306,6 +336,19 @@
                 <option value="Monitor / Proyektor">Monitor / Proyektor</option>
                 <option value="Server / NAS">Server / NAS</option>
                 <option value="AC & Utilitas Ruang Server">AC & Ruang Server</option>
+                <option value="CPU">CPU</option>
+                <option value="Handheld">Handheld</option>
+                <option value="LCD Monitor">LCD Monitor</option>
+                <option value="Printer Barcode">Printer Barcode</option>
+                <option value="Printer Doc">Printer Doc</option>
+                <option value="Printer Thermal">Printer Thermal</option>
+                <option value="Monitor Forklift">Monitor Forklift</option>
+                <option value="LQLX">LQLX</option>
+                <option value="AP Router">AP Router</option>
+                <option value="Gun Scanner">Gun Scanner</option>
+                <option value="Scanner">Scanner</option>
+                <option value="HT">HT</option>
+                <option value="Switch">Switch</option>
                 <option value="Lainnya">Lainnya</option>
               </select>
               <select id="filterStatus" onchange="renderHistory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
@@ -544,6 +587,19 @@
               <option value="Monitor / Proyektor">Monitor / Proyektor</option>
               <option value="Server / NAS">Server / NAS</option>
               <option value="AC & Utilitas Ruang Server">AC Ruang Server</option>
+              <option value="CPU">CPU</option>
+              <option value="Handheld">Handheld</option>
+              <option value="LCD Monitor">LCD Monitor</option>
+              <option value="Printer Barcode">Printer Barcode</option>
+              <option value="Printer Doc">Printer Doc</option>
+              <option value="Printer Thermal">Printer Thermal</option>
+              <option value="Monitor Forklift">Monitor Forklift</option>
+              <option value="LQLX">LQLX</option>
+              <option value="AP Router">AP Router</option>
+              <option value="Gun Scanner">Gun Scanner</option>
+              <option value="Scanner">Scanner</option>
+              <option value="HT">HT</option>
+              <option value="Switch">Switch</option>
               <option value="Lainnya">Lainnya</option>
             </select>
           </div>
@@ -627,20 +683,24 @@
           <button onclick="copyCode('manifestCode')" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 hover:bg-slate-200">Salin</button>
         </div>
         <pre id="manifestCode" class="bg-slate-900 text-emerald-300 text-[10px] p-3 rounded-xl overflow-x-auto">{
+  "id": "./",
   "name": "OfficeTrack - Rekap Hardware Kantor",
   "short_name": "OfficeTrack",
+  "description": "Aplikasi pencatatan inventaris, pemeliharaan, dan rekap aset hardware kantor.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#0d9488",
   "icons": [
     {
-      "src": "https://placehold.co/192x192/0d9488/ffffff?text=OT",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://placehold.co/512x512/0d9488/ffffff?text=OT",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
@@ -654,13 +714,30 @@
           <button onclick="copyCode('swCode')" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 hover:bg-slate-200">Salin</button>
         </div>
         <pre id="swCode" class="bg-slate-900 text-sky-300 text-[10px] p-3 rounded-xl overflow-x-auto">const CACHE_NAME = 'officetrack-v1';
-const URLS = ['./', './index.html'];
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
+];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(URLS)));
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
   e.respondWith(
     caches.match(e.request).then((res) => res || fetch(e.request))
   );
@@ -704,6 +781,25 @@ self.addEventListener('fetch', (e) => {
     let isAutoSyncing = false;
     let users = [];
     let currentSession = null;
+    let invActiveChip = { type: 'all', value: 'Semua' }; // 'all' | 'category' | 'status'
+
+    const INV_CHIP_CATEGORIES = [
+      { label: 'CPU', value: 'CPU' },
+      { label: 'HANDHELD', value: 'Handheld' },
+      { label: 'LCD MONITOR', value: 'LCD Monitor' },
+      { label: 'PRINTER BARCODE', value: 'Printer Barcode' },
+      { label: 'PRINTER DOC', value: 'Printer Doc' },
+      { label: 'PRINTER THERMAL', value: 'Printer Thermal' },
+      { label: 'MONITOR FORKLIFT', value: 'Monitor Forklift' },
+      { label: 'UPS', value: 'UPS & Stabilizer' },
+      { label: 'LQLX', value: 'LQLX' },
+      { label: 'AP ROUTER', value: 'AP Router' },
+      { label: 'GUN SCANNER', value: 'Gun Scanner' },
+      { label: 'SCANNER', value: 'Scanner' },
+      { label: 'HT', value: 'HT' },
+      { label: 'SWITCH', value: 'Switch' }
+    ];
+
     function getSampleInventory() {
       return [
         {
@@ -1097,13 +1193,97 @@ self.addEventListener('fetch', (e) => {
       }
     }
 
-    // ================= MANAJEMEN INVENTORY (BARU) =================
+    // ================= MANAJEMEN INVENTORY & CHIP FILTER =================
     function normalizeInventoryStatus(status) {
       const s = String(status || '').trim();
       if (s === 'Normal' || s === 'Aktif' || s === 'Aktif/Normal') return 'Aktif/Normal';
       if (s === 'Peringatan' || s === 'Perlu Perhatian') return 'Perlu Perhatian';
       if (s === 'Kritis' || s === 'Rusak/Kritis') return 'Rusak/Kritis';
       return s || 'Aktif/Normal';
+    }
+
+    function renderInventoryCategoryChips() {
+      const wrap = document.getElementById('invCategoryChips');
+      const totalEl = document.getElementById('invChipTotalCount');
+      if (!wrap) return;
+
+      if (totalEl) totalEl.textContent = inventory.length;
+
+      const damagedCount = inventory.filter(i => {
+        const s = normalizeInventoryStatus(i.status);
+        return s === 'Rusak/Kritis' || i.status === 'Kritis';
+      }).length;
+
+      const chips = [
+        { type: 'all', value: 'Semua', label: 'SEMUA', count: inventory.length, isDamage: false },
+        ...INV_CHIP_CATEGORIES.map(c => ({
+          type: 'category',
+          value: c.value,
+          label: c.label,
+          count: inventory.filter(i => (i.category || '').trim() === c.value).length,
+          isDamage: false
+        })),
+        { type: 'status', value: 'Rusak/Kritis', label: 'RUSAK', count: damagedCount, isDamage: true }
+      ];
+
+      wrap.innerHTML = chips.map(ch => {
+        const active = invActiveChip.type === ch.type && invActiveChip.value === ch.value;
+        const baseCls = active
+          ? (ch.isDamage
+              ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+              : 'bg-blue-600 text-white border-blue-600 shadow-sm')
+          : (ch.isDamage
+              ? 'bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800 hover:bg-rose-50'
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100');
+
+        const badgeCls = active
+          ? 'bg-white/25 text-white'
+          : (ch.isDamage
+              ? 'bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300'
+              : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300');
+
+        return `
+          <button
+            type="button"
+            onclick="selectInventoryChip('${ch.type}', '${escapeHtml(ch.value)}')"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition ${baseCls}"
+          >
+            <span>${escapeHtml(ch.label)}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${badgeCls}">${ch.count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectInventoryChip(type, value) {
+      invActiveChip = { type, value };
+      const catEl = document.getElementById('invFilterCategory');
+      const stEl = document.getElementById('invFilterStatus');
+
+      if (type === 'all') {
+        if (catEl) catEl.value = 'Semua';
+        if (stEl) stEl.value = 'Semua';
+      } else if (type === 'category') {
+        if (catEl) catEl.value = value;
+        if (stEl && stEl.value === 'Rusak/Kritis') stEl.value = 'Semua';
+      } else if (type === 'status') {
+        if (stEl) stEl.value = value;
+        if (catEl) catEl.value = 'Semua';
+      }
+      renderInventory();
+    }
+
+    function syncChipFromSelects() {
+      const cat = document.getElementById('invFilterCategory')?.value || 'Semua';
+      const st = document.getElementById('invFilterStatus')?.value || 'Semua';
+
+      if (st === 'Rusak/Kritis' || st === 'Kritis') {
+        invActiveChip = { type: 'status', value: 'Rusak/Kritis' };
+      } else if (cat !== 'Semua') {
+        invActiveChip = { type: 'category', value: cat };
+      } else {
+        invActiveChip = { type: 'all', value: 'Semua' };
+      }
     }
 
     function syncInventoryLocationFilterOptions() {
@@ -1117,6 +1297,7 @@ self.addEventListener('fetch', (e) => {
     }
 
     function resetInventoryFilters() {
+      invActiveChip = { type: 'all', value: 'Semua' };
       const qEl = document.getElementById('invSearchInput');
       const catEl = document.getElementById('invFilterCategory');
       const stEl = document.getElementById('invFilterStatus');
@@ -1129,6 +1310,7 @@ self.addEventListener('fetch', (e) => {
     }
 
     function renderInventory() {
+      renderInventoryCategoryChips();
       syncInventoryLocationFilterOptions();
       const q = (document.getElementById('invSearchInput')?.value || '').toLowerCase().trim();
       const cat = document.getElementById('invFilterCategory')?.value || 'Semua';
@@ -1788,13 +1970,15 @@ self.addEventListener('fetch', (e) => {
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
+
+    // ================= REGISTRASI SERVICE WORKER =================
     if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch((err) => {
-      console.error('Registrasi Service Worker gagal:', err);
-    });
-  });
-}
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('Registrasi Service Worker gagal:', err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
