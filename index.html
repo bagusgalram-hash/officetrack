@@ -211,18 +211,7 @@
       <!-- ================= TAB 2: INVENTORY ================= -->
       <section id="tab-inventory" class="hidden space-y-3.5 fade-in">
         <!-- Header & Tombol Tambah Aset -->
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Inventory Hardware</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Master daftar aset perangkat kantor</p>
-          </div>
-          <button onclick="openInventoryModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-600 to-blue-600 text-white text-xs font-bold shadow-sm hover:opacity-95 active:scale-[0.98] transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            Tambah Aset
-          </button>
-        </div>
-
-        <!-- Filter Kategori Aset (Chip + Counter) -->
+        <!-- Filter Kategori Aset (Chip + Icon + Counter) -->
         <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
@@ -231,22 +220,25 @@
               </svg>
               <h3 class="text-xs font-bold text-slate-900 dark:text-white">Filter Kategori Aset</h3>
             </div>
-            <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a10 10 0 1010 10h-10V2z"/>
+              </svg>
               Total: <b id="invChipTotalCount">0</b> aset
             </span>
           </div>
-          <div id="invCategoryChips" class="flex flex-wrap gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/70"></div>
+          <div id="invCategoryChips" class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/70"></div>
         </div>
 
-        <!-- Search & Filter Inventory -->
-        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm space-y-2.5">
+        <!-- Search Input Saja (sesuai gambar) -->
+        <div class="bg-white dark:bg-slate-800/90 rounded-2xl p-2.5 border border-slate-200/70 dark:border-slate-700/70 shadow-sm">
           <div class="relative">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
-            <input id="invSearchInput" type="text" oninput="renderInventory()" placeholder="Cari nama, kode aset, S/N, lokasi, PIC..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+            </svg>
+            <input id="invSearchInput" type="text" oninput="renderInventory()" placeholder="Cari nama, kode aset, S/N, lokasi, PIC..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <select id="invFilterCategory" onchange="syncChipFromSelects(); renderInventory()" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="Semua">Semua Kategori</option>
+        </div>
   <!-- Kategori bawaan OfficeTrack -->
   <option value="PC / Komputer Desktop">PC / Desktop</option>
   <option value="Laptop / Notebook">Laptop</option>
@@ -787,21 +779,39 @@ self.addEventListener('fetch', (e) => {
     let invActiveChip = { type: 'all', value: 'Semua' }; // 'all' | 'category' | 'status'
 
     const INV_CHIP_CATEGORIES = [
-      { label: 'CPU', value: 'CPU' },
-      { label: 'HANDHELD', value: 'Handheld' },
-      { label: 'LCD MONITOR', value: 'LCD Monitor' },
-      { label: 'PRINTER BARCODE', value: 'Printer Barcode' },
-      { label: 'PRINTER DOC', value: 'Printer Doc' },
-      { label: 'PRINTER THERMAL', value: 'Printer Thermal' },
-      { label: 'MONITOR FORKLIFT', value: 'Monitor Forklift' },
-      { label: 'UPS', value: 'UPS & Stabilizer' },
-      { label: 'LQLX', value: 'LQLX' },
-      { label: 'AP ROUTER', value: 'AP Router' },
-      { label: 'GUN SCANNER', value: 'Gun Scanner' },
-      { label: 'SCANNER', value: 'Scanner' },
-      { label: 'HT', value: 'HT' },
-      { label: 'SWITCH', value: 'Switch' }
+      { label: 'CPU', value: 'CPU', icon: 'cpu' },
+      { label: 'HANDHELD', value: 'Handheld', icon: 'device' },
+      { label: 'LCD MONITOR', value: 'LCD Monitor', icon: 'monitor' },
+      { label: 'PRINTER BARCODE', value: 'Printer Barcode', icon: 'barcode' },
+      { label: 'PRINTER DOC', value: 'Printer Doc', icon: 'printer' },
+      { label: 'PRINTER THERMAL', value: 'Printer Thermal', icon: 'thermal' },
+      { label: 'MONITOR FORKLIFT', value: 'Monitor Forklift', icon: 'forklift' },
+      { label: 'UPS', value: 'UPS & Stabilizer', icon: 'bolt' },
+      { label: 'LQLX', value: 'LQLX', icon: 'printer' },
+      { label: 'AP ROUTER', value: 'AP Router', icon: 'wifi' },
+      { label: 'GUN SCANNER', value: 'Gun Scanner', icon: 'scan' },
+      { label: 'SCANNER', value: 'Scanner', icon: 'printer' },
+      { label: 'HT', value: 'HT', icon: 'device' },
+      { label: 'SWITCH', value: 'Switch', icon: 'network' }
     ];
+    function chipIconSvg(kind) {
+      const icons = {
+        layers: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 4.5-9 4.5-9-4.5L12 3zm0 9l9 4.5-9 4.5-9-4.5L12 12z"/>',
+        cpu: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 7h10v10H7V7z"/>',
+        device: '<rect x="7" y="2" width="10" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round"/>',
+        monitor: '<rect x="3" y="4" width="18" height="12" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" d="M8 20h8M12 16v4"/>',
+        barcode: '<path stroke-linecap="round" d="M4 6v12M8 6v12M11 6v12M15 6v12M19 6v12"/>',
+        printer: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z"/>',
+        thermal: '<path stroke-linecap="round" stroke-linejoin="round" d="M14 14.76V5a2 2 0 10-4 0v9.76a4 4 0 104 0z"/>',
+        forklift: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 17h11l3-6h4M7 17a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4z"/>',
+        bolt: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+        wifi: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0114.08 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/>',
+        scan: '<circle cx="12" cy="12" r="3" stroke-linecap="round"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+        network: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v4H9V3zM4 17h6v4H4v-4zm10 0h6v4h-6v-4zM12 7v5m-5 5v-5h10v5"/>',
+        alert: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>'
+      };
+      return `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${icons[kind] || icons.layers}</svg>`;
+    }
 
     function getSampleInventory() {
       return [
@@ -1205,7 +1215,7 @@ self.addEventListener('fetch', (e) => {
       return s || 'Aktif/Normal';
     }
 
-    function renderInventoryCategoryChips() {
+   function renderInventoryCategoryChips() {
       const wrap = document.getElementById('invCategoryChips');
       const totalEl = document.getElementById('invChipTotalCount');
       if (!wrap) return;
@@ -1216,27 +1226,28 @@ self.addEventListener('fetch', (e) => {
         const s = normalizeInventoryStatus(i.status);
         return s === 'Rusak/Kritis' || i.status === 'Kritis';
       }).length;
-
+     
       const chips = [
-        { type: 'all', value: 'Semua', label: 'SEMUA', count: inventory.length, isDamage: false },
+        { type: 'all', value: 'Semua', label: 'SEMUA', icon: 'layers', count: inventory.length, isDamage: false },
         ...INV_CHIP_CATEGORIES.map(c => ({
           type: 'category',
           value: c.value,
           label: c.label,
+          icon: c.icon,
           count: inventory.filter(i => (i.category || '').trim() === c.value).length,
           isDamage: false
         })),
-        { type: 'status', value: 'Rusak/Kritis', label: 'RUSAK', count: damagedCount, isDamage: true }
+        { type: 'status', value: 'Rusak/Kritis', label: 'RUSAK', icon: 'alert', count: damagedCount, isDamage: true }
       ];
 
       wrap.innerHTML = chips.map(ch => {
         const active = invActiveChip.type === ch.type && invActiveChip.value === ch.value;
-        const baseCls = active
+        const cls = active
           ? (ch.isDamage
               ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
               : 'bg-blue-600 text-white border-blue-600 shadow-sm')
           : (ch.isDamage
-              ? 'bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800 hover:bg-rose-50'
+              ? 'bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800 hover:bg-rose-100/70'
               : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100');
 
         const badgeCls = active
@@ -1249,90 +1260,44 @@ self.addEventListener('fetch', (e) => {
           <button
             type="button"
             onclick="selectInventoryChip('${ch.type}', '${escapeHtml(ch.value)}')"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold transition ${baseCls}"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-bold tracking-wide transition ${cls}"
           >
+            ${chipIconSvg(ch.icon)}
             <span>${escapeHtml(ch.label)}</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${badgeCls}">${ch.count}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none ${badgeCls}">${ch.count}</span>
           </button>
         `;
       }).join('');
     }
 
-    function selectInventoryChip(type, value) {
+  function selectInventoryChip(type, value) {
       invActiveChip = { type, value };
-      const catEl = document.getElementById('invFilterCategory');
-      const stEl = document.getElementById('invFilterStatus');
-
-      if (type === 'all') {
-        if (catEl) catEl.value = 'Semua';
-        if (stEl) stEl.value = 'Semua';
-      } else if (type === 'category') {
-        if (catEl) catEl.value = value;
-        if (stEl && stEl.value === 'Rusak/Kritis') stEl.value = 'Semua';
-      } else if (type === 'status') {
-        if (stEl) stEl.value = value;
-        if (catEl) catEl.value = 'Semua';
-      }
-      renderInventory();
-    }
-
-    function syncChipFromSelects() {
-      const cat = document.getElementById('invFilterCategory')?.value || 'Semua';
-      const st = document.getElementById('invFilterStatus')?.value || 'Semua';
-
-      if (st === 'Rusak/Kritis' || st === 'Kritis') {
-        invActiveChip = { type: 'status', value: 'Rusak/Kritis' };
-      } else if (cat !== 'Semua') {
-        invActiveChip = { type: 'category', value: cat };
-      } else {
-        invActiveChip = { type: 'all', value: 'Semua' };
-      }
-    }
-
-    function syncInventoryLocationFilterOptions() {
-      const sel = document.getElementById('invFilterLocation');
-      if (!sel) return;
-      const prev = sel.value || 'Semua';
-      const locations = [...new Set(inventory.map(i => (i.location || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'id'));
-      sel.innerHTML = '<option value="Semua">Semua Lokasi / Divisi</option>' +
-        locations.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('');
-      sel.value = locations.includes(prev) ? prev : 'Semua';
-    }
-
-    function resetInventoryFilters() {
-      invActiveChip = { type: 'all', value: 'Semua' };
-      const qEl = document.getElementById('invSearchInput');
-      const catEl = document.getElementById('invFilterCategory');
-      const stEl = document.getElementById('invFilterStatus');
-      const locEl = document.getElementById('invFilterLocation');
-      if (qEl) qEl.value = '';
-      if (catEl) catEl.value = 'Semua';
-      if (stEl) stEl.value = 'Semua';
-      if (locEl) locEl.value = 'Semua';
       renderInventory();
     }
 
     function renderInventory() {
       renderInventoryCategoryChips();
-      syncInventoryLocationFilterOptions();
       const q = (document.getElementById('invSearchInput')?.value || '').toLowerCase().trim();
-      const cat = document.getElementById('invFilterCategory')?.value || 'Semua';
-      const st = document.getElementById('invFilterStatus')?.value || 'Semua';
-      const loc = document.getElementById('invFilterLocation')?.value || 'Semua';
 
       const filtered = inventory.filter(item => {
         const matchQ = !q
           || (item.name || '').toLowerCase().includes(q)
           || (item.assetCode || '').toLowerCase().includes(q)
+          || (item.category || '').toLowerCase().includes(q)
           || (item.brand || '').toLowerCase().includes(q)
           || (item.serial || '').toLowerCase().includes(q)
           || (item.location || '').toLowerCase().includes(q)
           || (item.officer || '').toLowerCase().includes(q);
-        const matchCat = cat === 'Semua' || (item.category || '').trim() === cat;
-        const normItemStatus = normalizeInventoryStatus(item.status);
-        const matchSt = st === 'Semua' || normItemStatus === st || (item.status || '').trim() === st;
-        const matchLoc = loc === 'Semua' || (item.location || '').trim() === loc;
-        return matchQ && matchCat && matchSt && matchLoc;
+
+        if (!matchQ) return false;
+        if (invActiveChip.type === 'category') {
+          return (item.category || '').trim() === invActiveChip.value;
+        }
+        if (invActiveChip.type === 'status') {
+          const norm = normalizeInventoryStatus(item.status);
+          return norm === invActiveChip.value || (item.status || '').trim() === 'Kritis';
+        }
+        return true;
       });
 
       const countEl = document.getElementById('inventoryCount');
