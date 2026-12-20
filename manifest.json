@@ -2,9 +2,11 @@
   "id": "./",
   "name": "OfficeTrack - Rekap Hardware Kantor",
   "short_name": "OfficeTrack",
+  "description": "Aplikasi pencatatan inventaris, pemeliharaan, dan rekap aset hardware kantor.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#0d9488",
   "icons": [
@@ -17,6 +19,15 @@
       "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/screen-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dashboard OfficeTrack"
     }
   ]
 }
