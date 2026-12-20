@@ -1788,6 +1788,13 @@ self.addEventListener('fetch', (e) => {
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
+    if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+      console.error('Registrasi Service Worker gagal:', err);
+    });
+  });
+}
   </script>
 </body>
 </html>
